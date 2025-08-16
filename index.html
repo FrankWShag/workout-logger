@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Workout Logger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f7fafc; }
+    .min-h-screen { min-height: 100vh; }
+    .bg-gray-50 { background-color: #f9fafb; }
+    .bg-white { background-color: #fff; }
+    .border-b { border-bottom: 1px solid #e5e7eb; }
+    .max-w-5xl { max-width: 72rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-3 { padding-top: .75rem; padding-bottom: .75rem; }
+    .pb-2 { padding-bottom: .5rem; }
+    .pb-8 { padding-bottom: 2rem; }
+    .pt-4 { padding-top: 1rem; }
+    .p-3 { padding: .75rem; }
+    .p-4 { padding: 1rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-xl { border-radius: .75rem; }
+    .rounded-md { border-radius: .375rem; }
+    .rounded { border-radius: .25rem; }
+    .bg-gray-100 { background: #f3f4f6; }
+    .bg-amber-50 { background: #fffbeb; }
+    .text-amber-800 { color: #92400e; }
+    .text-xl { font-size: 1.25rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-base { font-size: 1rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: .875rem; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: .05em; }
+    .text-gray-500 { color: #6b7280; }
+    .text-muted-foreground { color: #6b7280; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .gap-1 { gap: .25rem; }
+    .gap-2 { gap: .5rem; }
+    .gap-3 { gap: .75rem; }
+    .gap-4 { gap: 1rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: .25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: .5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: .75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: .5rem; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .w-4 { width: 1rem; height:1rem; }
+    .w-6 { width: 1.5rem; height:1.5rem;}
+    .w-44 { width: 11rem; }
+    .w-full { width: 100%; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-9 { height: 2.25rem; }
+    .ml-auto { margin-left: auto; }
+    .mr-1 { margin-right: .25rem; }
+    .mr-2 { margin-right: .5rem; }
+    .select-none { user-select: none; }
+    .opacity-0 { opacity: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .border { border: 1px solid #e5e7eb; }
+    .border-input { border-color: #e5e7eb; }
+    .bg-background { background: #fff; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .list-disc { list-style-type: disc; }
+    .pl-5 { padding-left: 1.25rem; }
+    /* ...more minimal utility classes as needed... */
+    input, select, textarea, button {
+      font-family: inherit; font-size: inherit;
+      border-radius: .375rem; border: 1px solid #e5e7eb; background: #fff; padding: .5em .75em;
+      margin: 0; outline: none; box-sizing: border-box;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #2563eb; }
+    button { cursor: pointer; border: none; background: #2563eb; color: #fff; padding: .5em 1em; border-radius: .375rem;}
+    button[variant="outline"] { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+    button[variant="secondary"] { background: #f3f4f6; color: #2563eb; }
+    button[variant="ghost"] { background: none; color: #6b7280; }
+    button[variant="destructive"] { background: #dc2626; color: #fff; }
+    button:disabled { opacity: 0.5; pointer-events: none; }
+    .badge, .Badge { display: inline-block; padding: .25em .6em; font-size: .75em; border-radius: 1em; background: #f3f4f6; color: #374151; }
+    .badge[variant="secondary"] { background: #f3f4f6; color: #1e293b;}
+    .badge[variant="outline"] { background: none; border: 1px solid #e5e7eb; }
+    .card, .Card { border-radius: 1rem; background: #fff; box-shadow: 0 2px 8px #0001; border: 1px solid #e5e7eb; margin-bottom: 1em;}
+    .card-header, .CardHeader { padding: 1em 1em 0 1em;}
+    .card-content, .CardContent { padding: 0 1em 1em 1em;}
+    .card-title, .CardTitle { font-weight: 600; font-size: 1.125rem;}
+    .card-description, .CardDescription { color: #6b7280; font-size: .9em; margin-top: .2em;}
+    table { width: 100%; border-collapse: collapse;}
+    th, td { padding: .5em; }
+    tr { border-bottom: 1px solid #e5e7eb; }
+    /* For responsiveness */
+    @media (min-width: 768px) {
+      .md\\:col-span-2 { grid-column: span 2 / span 2; }
+      .md\\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- React and ReactDOM from CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/uuid@9.0.0/dist/umd/uuidv4.min.js"></script>
+  <!-- Your app code below (compiled for browser) -->
+  <script type="text/javascript">
+    // --- Helper UI icons (minimal replacements for lucide-react) ---
+    const Icon = ({children}) => React.createElement('span', {style:{display:"inline-block",width:"1em",height:"1em",verticalAlign:"middle"}}, children);
+    const Dumbbell = () => Icon({children: "🏋️"});
+    const Plus = () => Icon({children: "+"});
+    const Trash2 = () => Icon({children: "🗑️"});
+    const Pencil = () => Icon({children: "✏️"});
+    const Check = () => Icon({children: "✔️"});
+    const X = () => Icon({children: "❌"});
+    const Download = () => Icon({children: "⬇️"});
+    const Upload = () => Icon({children: "⬆️"});
+    const Filter = () => Icon({children: "🔍"});
+    const Calendar = () => Icon({children: "📅"});
+    const Search = () => Icon({children: "🔎"});
+    const Save = () => Icon({children: "💾"});
+    const RotateCcw = () => Icon({children: "↩️"});
+    // --- UI elements ---
+    const Button = (props) => React.createElement("button", {...props, variant: props.variant, style:{marginRight:'.25em',...props.style}}, props.children);
+    const Input = (props) => React.createElement("input", {...props, className: props.className, style:{marginBottom:'.25em',...props.style}});
+    const Label = (props) => React.createElement("label", {...props, style:{fontWeight:500,display:'block',...props.style}}, props.children);
+    const Textarea = (props) => React.createElement("textarea", {...props, style:{width:"100%",minHeight:"3em",marginBottom:'.25em',...props.style}});
+    const Card = (props) => React.createElement("div", {className:"card", ...props});
+    const CardHeader = (props) => React.createElement("div", {className:"card-header", ...props});
+    const CardContent = (props) => React.createElement("div", {className:"card-content", ...props});
+    const CardTitle = (props) => React.createElement("div", {className:"card-title", ...props});
+    const CardDescription = (props) => React.createElement("div", {className:"card-description", ...props});
+    const Badge = (props) => React.createElement("span", {className:"badge", ...props});
+    // --- Types ---
+    // /** @typedef {{ id: string; name: string; sets: number; reps: number; weight: number; unit: 'lb'|'kg' }} Exercise */
+    // /** @typedef {{ id: string; date: string; title: string; notes?: string; exercises: Exercise[] }} Workout */
+    // --- Utilities ---
+    const STORAGE_KEY = "woorkout.logger.v1";
+    function formatDate(iso) {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "2-digit" });
+    }
+    function toCSV(workouts) {
+      const header = ["date", "title", "exercise", "sets", "reps", "weight", "unit", "notes"];
+      const rows = workouts.flatMap(w => w.exercises.length === 0
+        ? [[w.date, w.title, "", "", "", "", "", (w.notes||"").replace(/\n/g," ")]]
+        : w.exercises.map(ex => [w.date, w.title, ex.name, ex.sets, ex.reps, ex.weight, ex.unit, (w.notes||"").replace(/\n/g," ")])
+      );
+      const csv = [header.join(","), ...rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(","))].join("\n");
+      return new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function parseJSONFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try { resolve(JSON.parse(String(reader.result || "[]"))); }
+          catch (e) { reject(e); }
+        };
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+    function useLocalStorageState(key, initial) {
+      const [state, setState] = React.useState(() => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : (typeof initial === 'function' ? initial() : initial);
+        } catch { return (typeof initial === 'function' ? initial() : initial); }
+      });
+      React.useEffect(() => {
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+      }, [key, state]);
+      return [state, setState];
+    }
+    // --- App ---
+    function WorkoutLoggerApp() {
+      const [workouts, setWorkouts] = useLocalStorageState(STORAGE_KEY, []);
+      const [query, setQuery] = React.useState("");
+      const [from, setFrom] = React.useState("");
+      const [to, setTo] = React.useState("");
+      const [kg, setKg] = React.useState(true);
+      const [editingId, setEditingId] = React.useState(null);
+      const filtered = React.useMemo(() => {
+        return workouts.filter(w => {
+          const okQ = !query || `${w.title} ${w.notes ?? ''} ${w.exercises.map(e=>e.name).join(' ')}`.toLowerCase().includes(query.toLowerCase());
+          const okFrom = !from || new Date(w.date) >= new Date(from);
+          const okTo = !to || new Date(w.date) <= new Date(to);
+          return okQ && okFrom && okTo;
+        }).sort((a,b)=> new Date(b.date) - new Date(a.date));
+      }, [workouts, query, from, to]);
+      const totals = React.useMemo(() => {
+        const volume = filtered.reduce((sum, w) => sum + w.exercises.reduce((s, e) => s + (e.sets * e.reps * e.weight), 0), 0);
+        const sessions = filtered.length;
+        return { volume, sessions };
+      }, [filtered]);
+      const onCreate = (w) => setWorkouts(prev => [{...w, id: uuidv4()}, ...prev]);
+      const onUpdate = (id, patch) => setWorkouts(prev => prev.map(w => w.id === id ? {...w, ...patch} : w));
+      const onDelete = (id) => setWorkouts(prev => prev.filter(w => w.id !== id));
+      const exportCSV = () => downloadBlob(toCSV(filtered), `workouts-${Date.now()}.csv`);
+      const exportJSON = () => downloadBlob(new Blob([JSON.stringify(filtered, null, 2)], {type:"application/json"}), `workouts-${Date.now()}.json`);
+      const fileRef = React.useRef(null);
+      const importJSON = async (file) => {
+        try {
+          const data = await parseJSONFile(file);
+          if (!Array.isArray(data)) throw new Error("Invalid JSON shape");
+          const normalized = data.map((w) => ({
+            id: uuidv4(),
+            date: w.date ?? new Date().toISOString().slice(0,10),
+            title: String(w.title ?? "Imported Workout"),
+            notes: String(w.notes ?? ""),
+            exercises: Array.isArray(w.exercises) ? w.exercises.map((e)=>({
+              id: uuidv4(), name: String(e.name ?? "Exercise"), sets: Number(e.sets ?? 3), reps: Number(e.reps ?? 8), weight: Number(e.weight ?? 0), unit: e.unit === 'lb' ? 'lb' : 'kg'
+            })) : []
+          }));
+          setWorkouts(prev => [...normalized, ...prev]);
+        } catch (e) {
+          alert(`Import failed: ${e.message}`);
+        }
+      };
+      const resetAll = () => {
+        if (confirm("Delete all workouts? This cannot be undone.")) setWorkouts([]);
+      };
+      return React.createElement("div", {className:"min-h-screen bg-gray-50"},
+        React.createElement("header", {className:"sticky top-0 z-10 backdrop-blur bg-white/75 border-b"},
+          React.createElement("div", {className:"max-w-5xl mx-auto px-4 py-3 flex items-center gap-3"},
+            React.createElement(Dumbbell,{}),
+            React.createElement("h1",{className:"text-xl font-semibold"},"Workout Logger"),
+            React.createElement(Badge,{variant:"secondary",className:"ml-auto"},"Local only")
+          )
+        ),
+        React.createElement("main",{className:"max-w-5xl mx-auto p-4 grid md:grid-cols-3 gap-4"},
+          React.createElement("section",{className:"md:col-span-2 space-y-4"},
+            React.createElement(NewWorkoutForm, {kgDefault:kg, onCreate:onCreate}),
+            React.createElement(Card,null,
+              React.createElement(CardHeader,{className:"pb-2"},
+                React.createElement(CardTitle,{className:"text-lg flex items-center gap-2"}, React.createElement(Filter,{}), " Filter & Search"),
+                React.createElement(CardDescription,null,"Find sessions by keyword or date range. Export or import data anytime.")
+              ),
+              React.createElement(CardContent,{className:"grid sm:grid-cols-2 gap-3 items-end"},
+                React.createElement("div",{className:"space-y-1"}, React.createElement(Label,{htmlFor:"q",className:"flex items-center gap-2"}, React.createElement(Search,{}), "Keyword"),
+                  React.createElement(Input,{id:"q",placeholder:"squat, pull, interval…",value:query,onChange:e=>setQuery(e.target.value)})),
+                React.createElement("div",{className:"grid grid-cols-2 gap-3"},
+                  React.createElement("div",{className:"space-y-1"},
+                    React.createElement(Label,{htmlFor:"from",className:"flex items-center gap-2"}, React.createElement(Calendar,{}), "From"),
+                    React.createElement(Input,{type:"date",id:"from",value:from,onChange:e=>setFrom(e.target.value)})
+                  ),
+                  React.createElement("div",{className:"space-y-1"},
+                    React.createElement(Label,{htmlFor:"to",className:"opacity-0 select-none"},"To"),
+                    React.createElement(Input,{type:"date",id:"to",value:to,onChange:e=>setTo(e.target.value)})
+                  )
+                ),
+                React.createElement("div",{className:"flex items-center gap-2"},
+                  React.createElement("input",{
+                    type:"checkbox",id:"unit",checked:kg,onChange:()=>setKg(k=>!k)
+                  }),
+                  React.createElement(Label,{htmlFor:"unit"},"Default to kilograms (kg)")
+                ),
+                React.createElement("div",{className:"flex flex-wrap gap-2 justify-end sm:col-span-2"},
+                  React.createElement(Button,{variant:"outline",onClick:exportCSV}, React.createElement(Download,{}),"Export CSV"),
+                  React.createElement(Button,{variant:"outline",onClick:exportJSON}, React.createElement(Download,{}),"Export JSON"),
+                  React.createElement("input",{ref:fileRef,type:"file",accept:"application/json",className:"hidden",
+                    onChange:e=>{const f=e.target.files?.[0]; if(f) importJSON(f); e.currentTarget.value='';}}),
+                  React.createElement(Button,{variant:"secondary",onClick:()=>fileRef.current?.click()}, React.createElement(Upload,{}),"Import JSON"),
+                  React.createElement(Button,{variant:"destructive",onClick:resetAll}, React.createElement(RotateCcw,{}),"Reset")
+                )
+              )
+            ),
+            React.createElement(WorkoutList,{
+              workouts:filtered,
+              editingId:editingId,
+              onEdit:setEditingId,
+              onSave:(id, patch)=>{onUpdate(id, patch); setEditingId(null);},
+              onCancel:()=>setEditingId(null),
+              onDelete:onDelete
+            })
+          ),
+          React.createElement("aside",{className:"space-y-4"},
+            React.createElement(Card,null,
+              React.createElement(CardHeader,{className:"pb-2"},
+                React.createElement(CardTitle,{className:"text-lg"},"Stats"),
+                React.createElement(CardDescription,null,"Based on current filters.")
+              ),
+              React.createElement(CardContent,{className:"grid grid-cols-2 gap-3"},
+                React.createElement(Stat,{label:"Sessions",value:totals.sessions}),
+                React.createElement(Stat,{label:`Volume (${kg ? 'kg' : 'lb'})`,value:Math.round(totals.volume)})
+              )
+            ),
+            React.createElement(TipsCard,null)
+          )
+        ),
+        React.createElement("footer",{className:"max-w-5xl mx-auto px-4 pb-8 text-xs text-muted-foreground"},
+          React.createElement("p",null,"Data is stored in your browser's localStorage. You can export/import JSON for backups or CSV for spreadsheets.")
+        )
+      );
+    }
+    function Stat({label, value}){
+      return React.createElement("div",{className:"p-3 rounded-2xl bg-gray-100 text-center"},
+        React.createElement("div",{className:"text-2xl font-semibold"},value),
+        React.createElement("div",{className:"text-xs uppercase tracking-wide text-gray-500"},label)
+      );
+    }
+    function TipsCard(){
+      return React.createElement(Card,null,
+        React.createElement(CardHeader,null,
+          React.createElement(CardTitle,{className:"text-lg"},"Quick tips"),
+          React.createElement(CardDescription,null,"Make the most of your logger.")
+        ),
+        React.createElement(CardContent,{className:"text-sm space-y-2"},
+          React.createElement("ul",{className:"list-disc pl-5 space-y-1"},
+            React.createElement("li",null,"Use ",React.createElement("strong",null,"Export JSON")," to back up your data; ",React.createElement("strong",null,"Import JSON")," to restore."),
+            React.createElement("li",null,"Click the ",React.createElement("strong",null,"pencil")," on any session to edit, or ",React.createElement("strong",null,"trash")," to delete."),
+            React.createElement("li",null,"Set your preferred unit (kg/lb) in the filter card. You can still change units per exercise."),
+            React.createElement("li",null,"Search matches the title, notes, and exercise names.")
+          )
+        )
+      );
+    }
+    function NewWorkoutForm({ onCreate, kgDefault }){
+      const [date, setDate] = React.useState(() => new Date().toISOString().slice(0,10));
+      const [title, setTitle] = React.useState("Workout");
+      const [notes, setNotes] = React.useState("");
+      const [exercises, setExercises] = React.useState([]);
+      const addExercise = () => setExercises(prev => [...prev, { id: uuidv4(), name: "Exercise", sets: 3, reps: 8, weight: 0, unit: kgDefault ? 'kg' : 'lb' }]);
+      const updateExercise = (id, patch) => setExercises(prev => prev.map(e => e.id === id ? { ...e, ...patch } : e));
+      const removeExercise = (id) => setExercises(prev => prev.filter(e => e.id !== id));
+      const clearForm = () => { setTitle("Workout"); setNotes(""); setExercises([]); setDate(new Date().toISOString().slice(0,10)); };
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!title.trim()) return alert("Please add a title");
+        onCreate({ id: uuidv4(), date, title: title.trim(), notes, exercises });
+        clearForm();
+      };
+      return React.createElement(Card,null,
+        React.createElement(CardHeader,null,
+          React.createElement(CardTitle,{className:"text-lg flex items-center gap-2"}, React.createElement(Plus,{})," Log a new workout"),
+          React.createElement(CardDescription,null,"Track strength, circuits, or cardio with simple entries.")
+        ),
+        React.createElement(CardContent,null,
+          React.createElement("form",{onSubmit:handleSubmit,className:"space-y-4"},
+            React.createElement("div",{className:"grid sm:grid-cols-3 gap-3"},
+              React.createElement("div",{className:"space-y-1"},
+                React.createElement(Label,{htmlFor:"date"},"Date"),
+                React.createElement(Input,{id:"date",type:"date",value:date,onChange:e=>setDate(e.target.value)})
+              ),
+              React.createElement("div",{className:"sm:col-span-2 space-y-1"},
+                React.createElement(Label,{htmlFor:"title"},"Title"),
+                React.createElement(Input,{id:"title",placeholder:"Upper body, Long run, WOD 23.1…",value:title,onChange:e=>setTitle(e.target.value)})
+              )
+            ),
+            React.createElement("div",{className:"space-y-2"},
+              React.createElement("div",{className:"flex items-center justify-between"},
+                React.createElement(Label,null,"Exercises"),
+                React.createElement(Button,{type:"button",size:"sm",variant:"secondary",onClick:addExercise}, React.createElement(Plus,{}),"Add exercise")
+              ),
+              React.createElement("div",{className:"space-y-2"},
+                exercises.length === 0 && React.createElement("p",{className:"text-sm text-muted-foreground"},"No exercises yet. Add one to get started."),
+                exercises.map(ex => React.createElement(ExerciseRow,{
+                  key:ex.id,ex,onChange:patch=>updateExercise(ex.id, patch),onRemove:()=>removeExercise(ex.id)
+                }))
+              )
+            ),
+            React.createElement("div",{className:"space-y-1"},
+              React.createElement(Label,{htmlFor:"notes"},"Notes (optional)"),
+              React.createElement(Textarea,{id:"notes",placeholder:"How did it feel? PRs, pacing, mobility, etc.",value:notes,onChange:e=>setNotes(e.target.value)})
+            ),
+            React.createElement("div",{className:"flex flex-wrap gap-2 justify-end"},
+              React.createElement(Button,{type:"button",variant:"outline",onClick:clearForm}, React.createElement(RotateCcw,{}),"Clear"),
+              React.createElement(Button,{type:"submit"}, React.createElement(Save,{}),"Save workout")
+            )
+          )
+        )
+      );
+    }
+    function ExerciseRow({ ex, onChange, onRemove }){
+      return React.createElement("div",{className:"grid grid-cols-12 gap-2 p-3 rounded-2xl bg-gray-50"},
+        React.createElement("div",{className:"col-span-12 sm:col-span-4"},
+          React.createElement(Input,{value:ex.name,onChange:e=>onChange({ name: e.target.value }),placeholder:"Exercise name"})
+        ),
+        React.createElement("div",{className:"col-span-4 sm:col-span-2"},
+          React.createElement(Input,{type:"number",inputMode:"numeric",min:0,value:ex.sets,onChange:e=>onChange({ sets: Number(e.target.value) }),placeholder:"Sets"})
+        ),
+        React.createElement("div",{className:"col-span-4 sm:col-span-2"},
+          React.createElement(Input,{type:"number",inputMode:"numeric",min:0,value:ex.reps,onChange:e=>onChange({ reps: Number(e.target.value) }),placeholder:"Reps"})
+        ),
+        React.createElement("div",{className:"col-span-4 sm:col-span-2"},
+          React.createElement(Input,{type:"number",inputMode:"decimal",min:0,step:"0.5",value:ex.weight,onChange:e=>onChange({ weight: Number(e.target.value) }),placeholder:"Weight"})
+        ),
+        React.createElement("div",{className:"col-span-8 sm:col-span-1"},
+          React.createElement("select",{className:"w-full h-9 rounded-md border border-input bg-background px-3 text-sm",value:ex.unit,onChange:e=>onChange({ unit: e.target.value })},
+            React.createElement("option",{value:"kg"},"kg"),
+            React.createElement("option",{value:"lb"},"lb")
+          )
+        ),
+        React.createElement("div",{className:"col-span-4 sm:col-span-1 flex justify-end"},
+          React.createElement(Button,{type:"button",variant:"ghost",onClick:onRemove}, React.createElement(Trash2,{}))
+        )
+      );
+    }
+    function WorkoutList({ workouts, editingId, onEdit, onSave, onCancel, onDelete }){
+      if (workouts.length === 0) {
+        return React.createElement(Card,null,
+          React.createElement(CardHeader,null,
+            React.createElement(CardTitle,{className:"text-lg"},"Your log is empty"),
+            React.createElement(CardDescription,null,"Add a workout above to get started.")
+          )
+        );
+      }
+      return React.createElement("div",{className:"space-y-3"},
+        workouts.map(w =>
+          React.createElement(Card,{key:w.id,className:"overflow-hidden"},
+            editingId === w.id
+              ? React.createElement(EditableWorkout,{workout:w,onSave:patch=>onSave(w.id, patch),onCancel:onCancel})
+              : React.createElement(ReadOnlyWorkout,{workout:w,onEdit:()=>onEdit(w.id),onDelete:()=>onDelete(w.id)})
+          )
+        )
+      );
+    }
+    function ReadOnlyWorkout({ workout: w, onEdit, onDelete }){
+      const volume = w.exercises.reduce((s,e)=> s + e.sets*e.reps*e.weight, 0);
+      return [
+        React.createElement(CardHeader,{className:"pb-2",key:"hdr"},
+          React.createElement("div",{className:"flex items-start justify-between gap-3"},
+            React.createElement("div",null,
+              React.createElement(CardTitle,{className:"text-base"},w.title),
+              React.createElement(CardDescription,null,formatDate(w.date))
+            ),
+            React.createElement("div",{className:"flex items-center gap-1"},
+              React.createElement(Badge,{variant:"outline"},"Vol: ",Math.round(volume)),
+              React.createElement(Button,{variant:"ghost",size:"icon",onClick:onEdit,"aria-label":"Edit"}, React.createElement(Pencil,{})),
+              React.createElement(Button,{variant:"ghost",size:"icon",onClick:onDelete,"aria-label":"Delete"}, React.createElement(Trash2,{}))
+            )
+          )
+        ),
+        React.createElement(CardContent,{className:"space-y-3",key:"ctn"},
+          w.exercises.length > 0
+            ? React.createElement("table",{className:"w-full text-sm"},
+                React.createElement("thead",{className:"text-left text-gray-500"},
+                  React.createElement("tr",null,
+                    React.createElement("th",{className:"py-1"},"Exercise"),
+                    React.createElement("th",{className:"py-1"},"Sets"),
+                    React.createElement("th",{className:"py-1"},"Reps"),
+                    React.createElement("th",{className:"py-1"},"Weight")
+                  )
+                ),
+                React.createElement("tbody",null,
+                  w.exercises.map(e =>
+                    React.createElement("tr",{key:e.id,className:"border-t"},
+                      React.createElement("td",{className:"py-2"},e.name),
+                      React.createElement("td",{className:"py-2"},e.sets),
+                      React.createElement("td",{className:"py-2"},e.reps),
+                      React.createElement("td",{className:"py-2"},e.weight," ",e.unit)
+                    )
+                  )
+                )
+              )
+            : React.createElement("p",{className:"text-sm text-muted-foreground"},"No exercises recorded."),
+          w.notes && React.createElement("div",{className:"p-3 rounded-xl bg-amber-50 text-amber-800 text-sm whitespace-pre-wrap"},w.notes)
+        )
+      ];
+    }
+    function EditableWorkout({ workout: w, onSave, onCancel }){
+      const [date, setDate] = React.useState(w.date);
+      const [title, setTitle] = React.useState(w.title);
+      const [notes, setNotes] = React.useState(w.notes || "");
+      const [exercises, setExercises] = React.useState(w.exercises);
+      const updateExercise = (id, patch) => setExercises(prev => prev.map(e => e.id === id ? { ...e, ...patch } : e));
+      const addExercise = () => setExercises(prev => [...prev, { id: uuidv4(), name: "Exercise", sets: 3, reps: 8, weight: 0, unit: 'kg' }]);
+      const removeExercise = (id) => setExercises(prev => prev.filter(e => e.id !== id));
+      return [
+        React.createElement(CardHeader,{className:"pb-2",key:"hdr"},
+          React.createElement("div",{className:"flex items-start justify-between gap-3"},
+            React.createElement("div",{className:"space-y-1 w-full"},
+              React.createElement(Input,{className:"text-base font-semibold",value:title,onChange:e=>setTitle(e.target.value)}),
+              React.createElement("div",{className:"flex gap-2 items-center text-sm text-muted-foreground"},
+                React.createElement(Input,{type:"date",className:"w-44",value:date,onChange:e=>setDate(e.target.value)})
+              )
+            ),
+            React.createElement("div",{className:"flex items-center gap-1"},
+              React.createElement(Button,{variant:"ghost",size:"icon",onClick:()=>onSave({ date, title, notes, exercises }),"aria-label":"Save"}, React.createElement(Check,{})),
+              React.createElement(Button,{variant:"ghost",size:"icon",onClick:onCancel,"aria-label":"Cancel"}, React.createElement(X,{}))
+            )
+          )
+        ),
+        React.createElement(CardContent,{className:"space-y-3",key:"ctn"},
+          React.createElement("div",{className:"space-y-2"},
+            exercises.map(ex => React.createElement(ExerciseRow,{
+              key:ex.id,ex,onChange:patch=>updateExercise(ex.id, patch),onRemove:()=>removeExercise(ex.id)
+            })),
+            React.createElement(Button,{type:"button",variant:"secondary",size:"sm",onClick:addExercise}, React.createElement(Plus,{}),"Add exercise")
+          ),
+          React.createElement("div",null,
+            React.createElement(Textarea,{value:notes,onChange:e=>setNotes(e.target.value),placeholder:"Notes…"})
+          )
+        )
+      ];
+    }
+    // --- Render the app ---
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(WorkoutLoggerApp));
+  </script>
+</body>
+</html>
